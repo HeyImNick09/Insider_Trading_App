@@ -1,0 +1,43 @@
+@echo off
+echo Running Insider Trading Detection Application Tests...
+
+echo Step 1: Setting up test environment...
+set PYTHONPATH=%CD%
+echo PYTHONPATH set to: %PYTHONPATH%
+
+echo Step 2: Checking Python and pytest versions...
+python -V
+pytest --version
+
+echo Step 3: Running authentication tests...
+pytest tests/api/test_auth.py -v
+
+echo Step 4: Running user tests...
+pytest tests/api/test_users.py -v
+
+echo Step 5: Running health endpoint tests...
+pytest tests/api/v1/endpoints/test_health.py -v
+
+echo Step 6: Running metrics tests...
+pytest tests/api/v1/endpoints/test_metrics.py -v
+
+echo Step 7: Running middleware tests...
+pytest tests/middleware/test_metrics_standalone.py -v
+
+echo Step 8: Running service tests...
+pytest tests/services -v
+
+echo Step 9: Running unit tests...
+pytest tests/unit -v
+
+echo Step 10: Running integration tests...
+pytest tests/integration -v
+
+echo Step 11: Running email service tests...
+pytest tests/services/test_email_service.py -v
+
+echo Step 12: Running frontend tests...
+cd frontend && npm test
+
+echo Step 13: Tests completed!
+echo.

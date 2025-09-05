@@ -1,0 +1,49 @@
+.App {
+  text-align: center;
+}
+
+.notification-badge {
+  position: relative;
+  display: inline-flex;
+}
+
+.notification-badge[data-badge]:after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 0.7em;
+  background: #f50057;
+  color: white;
+  width: 18px;
+  height: 18px;
+  text-align: center;
+  line-height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 1px #333;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.trade-value-positive {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.trade-value-negative {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.dashboard-card {
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+}

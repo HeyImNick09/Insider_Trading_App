@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  test-db:
+    image: postgres:15
+    container_name: insider-trading-test-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=test_insider_trading
+    ports:
+      - "5433:5432"  # Different port from main DB to avoid conflicts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  test-redis:
+    image: redis:7
+    container_name: insider-trading-test-redis
+    ports:
+      - "6380:6379"  # Different port from main Redis to avoid conflicts
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  test-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: insider-trading-test-app
+    volumes:
+      - .:/app
+    environment:
+      - POSTGRES_SERVER=test-db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=test_insider_trading
+      - POSTGRES_PORT=5432
+      - REDIS_SERVER=test-redis
+      - REDIS_PORT=6379
+      - TESTING=True
+    depends_on:
+      test-db:
+        condition: service_healthy
+      test-redis:
+        condition: service_healthy
+    command: >
+      bash -c "pytest tests/ -v"

@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insider Trading Application</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3>Trading Dashboard</h3>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="#" data-page="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="#" data-page="market-data"><i class="bi bi-graph-up"></i> Market Data</a>
+                </li>
+                <li>
+                    <a href="#" data-page="portfolio"><i class="bi bi-briefcase"></i> Portfolio</a>
+                </li>
+                <li>
+                    <a href="#" data-page="trading"><i class="bi bi-currency-exchange"></i> Trading</a>
+                </li>
+                <li>
+                    <a href="#" data-page="signals"><i class="bi bi-lightning"></i> Signals</a>
+                </li>
+                <li>
+                    <a href="#" data-page="broker-status"><i class="bi bi-check-circle"></i> Broker Status</a>
+                </li>
+                <li>
+                    <a href="#" data-page="settings"><i class="bi bi-gear"></i> Settings</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-info">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="api-status me-3">
+                            API Status: <span id="api-status-indicator" class="badge bg-secondary">Checking...</span>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="#">Profile</a></li>
+                                <li><a class="dropdown-item" href="#">Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboard-page">
+                <h2>Trading Dashboard</h2>
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Portfolio Value</h5>
+                                <h2 class="card-text" id="portfolio-value">$0.00</h2>
+                                <p class="card-text text-success" id="portfolio-change">+0.00% today</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Open Positions</h5>
+                                <h2 class="card-text" id="open-positions">0</h2>
+                                <p class="card-text">Active trades</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Today's P&L</h5>
+                                <h2 class="card-text text-success" id="today-pnl">+$0.00</h2>
+                                <p class="card-text" id="today-pnl-percent">+0.00%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Trading Signals</h5>
+                                <h2 class="card-text" id="signal-count">0</h2>
+                                <p class="card-text">New signals today</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Portfolio Performance</h5>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">1D</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary active">1W</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">1M</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">3M</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">1Y</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">All</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="performance-chart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Latest Signals</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush" id="signals-list">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-0">Loading signals...</h6>
+                                            <small class="text-muted">Please wait</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="#" data-page="signals" class="btn btn-sm btn-outline-primary">View All Signals</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Data Page -->
+            <div class="page-content d-none" id="market-data-page">
+                <h2>Market Data</h2>
+                <div class="row mt-4">
+                    <div class="col-md-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Stock Lookup</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group mb-3">
+                                    <input type="text" id="stock-symbol" class="form-control" placeholder="Enter stock symbol (e.g., AAPL)">
+                                    <button class="btn btn-primary" type="button" id="lookup-stock">Lookup</button>
+                                </div>
+                                <div id="stock-data-container" class="d-none">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="stock-info">
+                                                <h3 id="stock-name">Apple Inc. (AAPL)</h3>
+                                                <div class="d-flex align-items-baseline">
+                                                    <h2 id="stock-price">$0.00</h2>
+                                                    <span class="ms-2" id="stock-change">+$0.00 (+0.00%)</span>
+                                                </div>
+                                                <p class="text-muted">Last updated: <span id="stock-last-update">--</span></p>
+                                            </div>
+                                            <table class="table table-sm">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Open</td>
+                                                        <td id="stock-open">$0.00</td>
+                                                        <td>Market Cap</td>
+                                                        <td id="stock-market-cap">$0.00B</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>High</td>
+                                                        <td id="stock-high">$0.00</td>
+                                                        <td>P/E Ratio</td>
+                                                        <td id="stock-pe">0.00</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Low</td>
+                                                        <td id="stock-low">$0.00</td>
+                                                        <td>Dividend Yield</td>
+                                                        <td id="stock-dividend">0.00%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Volume</td>
+                                                        <td id="stock-volume">0</td>
+                                                        <td>52-Week Range</td>
+                                                        <td id="stock-52-range">$0.00 - $0.00</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <canvas id="stock-chart" height="250"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Broker Status Page -->
+            <div class="page-content d-none" id="broker-status-page">
+                <h2>Broker Status</h2>
+                <div class="row mt-4">
+                    <div class="col-md-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Connected Brokers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Broker</th>
+                                                <th>Status</th>
+                                                <th>Trading Priority</th>
+                                                <th>Market Data Priority</th>
+                                                <th>Default</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="broker-status-table">
+                                            <tr>
+                                                <td colspan="6" class="text-center">Loading broker status...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other pages would be added here -->
+            <div class="page-content d-none" id="portfolio-page">
+                <h2>Portfolio</h2>
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Value</h5>
+                                <h2 class="card-text" id="portfolio-total-value">$125,432.67</h2>
+                                <p class="card-text text-success" id="portfolio-total-change">+$2,934.21 (+2.34%)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Cash Balance</h5>
+                                <h2 class="card-text" id="portfolio-cash-balance">$15,678.45</h2>
+                                <p class="card-text">Available for trading</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Return</h5>
+                                <h2 class="card-text text-success" id="portfolio-total-return">+$12,543.87</h2>
+                                <p class="card-text" id="portfolio-return-percent">+11.23% all time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Risk Score</h5>
+                                <h2 class="card-text" id="portfolio-risk-score">65/100</h2>
+                                <p class="card-text">Moderate risk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Holdings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Symbol</th>
+                                                <th>Name</th>
+                                                <th>Shares</th>
+                                                <th>Avg Price</th>
+                                                <th>Current Price</th>
+                                                <th>Market Value</th>
+                                                <th>Gain/Loss</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="portfolio-holdings">
+                                            <tr>
+                                                <td>AAPL</td>
+                                                <td>Apple Inc.</td>
+                                                <td>150</td>
+                                                <td>$165.75</td>
+                                                <td>$175.23</td>
+                                                <td>$26,284.50</td>
+                                                <td class="text-success">+$1,422.00 (+5.72%)</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button class="btn btn-outline-success">Buy</button>
+                                                        <button class="btn btn-outline-danger">Sell</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>MSFT</td>
+                                                <td>Microsoft Corp.</td>
+                                                <td>100</td>
+                                                <td>$320.45</td>
+                                                <td>$345.67</td>
+                                                <td>$34,567.00</td>
+                                                <td class="text-success">+$2,522.00 (+7.87%)</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button class="btn btn-outline-success">Buy</button>
+                                                        <button class="btn btn-outline-danger">Sell</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>TSLA</td>
+                                                <td>Tesla Inc.</td>
+                                                <td>75</td>
+                                                <td>$265.30</td>
+                                                <td>$243.21</td>
+                                                <td>$18,240.75</td>
+                                                <td class="text-danger">-$1,656.75 (-8.32%)</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button class="btn btn-outline-success">Buy</button>
+                                                        <button class="btn btn-outline-danger">Sell</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>GOOGL</td>
+                                                <td>Alphabet Inc.</td>
+                                                <td>50</td>
+                                                <td>$135.20</td>
+                                                <td>$142.87</td>
+                                                <td>$7,143.50</td>
+                                                <td class="text-success">+$383.50 (+5.67%)</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button class="btn btn-outline-success">Buy</button>
+                                                        <button class="btn btn-outline-danger">Sell</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>AMZN</td>
+                                                <td>Amazon.com Inc.</td>
+                                                <td>40</td>
+                                                <td>$172.50</td>
+                                                <td>$178.34</td>
+                                                <td>$7,133.60</td>
+                                                <td class="text-success">+$233.60 (+3.39%)</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <button class="btn btn-outline-success">Buy</button>
+                                                        <button class="btn btn-outline-danger">Sell</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Portfolio Allocation</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="allocation-chart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Sector Exposure</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="sector-chart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Transaction History</h5>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary active">All</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Buy</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Sell</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Dividends</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Symbol</th>
+                                                <th>Shares</th>
+                                                <th>Price</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="transaction-history">
+                                            <tr>
+                                                <td>2025-09-03</td>
+                                                <td><span class="badge bg-success">BUY</span></td>
+                                                <td>AAPL</td>
+                                                <td>25</td>
+                                                <td>$172.45</td>
+                                                <td>$4,311.25</td>
+                                                <td><span class="badge bg-success">Completed</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-09-02</td>
+                                                <td><span class="badge bg-danger">SELL</span></td>
+                                                <td>NFLX</td>
+                                                <td>10</td>
+                                                <td>$625.30</td>
+                                                <td>$6,253.00</td>
+                                                <td><span class="badge bg-success">Completed</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-09-01</td>
+                                                <td><span class="badge bg-info">DIVIDEND</span></td>
+                                                <td>MSFT</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>$125.00</td>
+                                                <td><span class="badge bg-success">Completed</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-08-28</td>
+                                                <td><span class="badge bg-success">BUY</span></td>
+                                                <td>GOOGL</td>
+                                                <td>15</td>
+                                                <td>$138.75</td>
+                                                <td>$2,081.25</td>
+                                                <td><span class="badge bg-success">Completed</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-08-25</td>
+                                                <td><span class="badge bg-success">BUY</span></td>
+                                                <td>TSLA</td>
+                                                <td>25</td>
+                                                <td>$258.40</td>
+                                                <td>$6,460.00</td>
+                                                <td><span class="badge bg-success">Completed</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content d-none" id="trading-page">
+                <h2>Trading</h2>
+                <div class="row mt-4">
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Place Order</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="order-form">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="order-symbol" class="form-label">Symbol</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" id="order-symbol" placeholder="e.g. AAPL" required>
+                                                <button class="btn btn-outline-secondary" type="button" id="lookup-order-symbol">Lookup</button>
+                                            </div>
+                                            <div class="form-text" id="symbol-info">Enter a valid stock symbol</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="order-type" class="form-label">Order Type</label>
+                                            <select class="form-select" id="order-type" required>
+                                                <option value="market">Market</option>
+                                                <option value="limit">Limit</option>
+                                                <option value="stop">Stop</option>
+                                                <option value="stop_limit">Stop Limit</option>
+                                                <option value="trailing_stop">Trailing Stop</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="order-action" class="form-label">Action</label>
+                                            <select class="form-select" id="order-action" required>
+                                                <option value="buy">Buy</option>
+                                                <option value="sell">Sell</option>
+                                                <option value="sell_short">Sell Short</option>
+                                                <option value="buy_to_cover">Buy to Cover</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="order-quantity" class="form-label">Quantity</label>
+                                            <input type="number" class="form-control" id="order-quantity" min="1" step="1" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3" id="price-fields">
+                                        <div class="col-md-6">
+                                            <label for="order-price" class="form-label">Limit Price</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="order-price" step="0.01" min="0.01">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6" id="stop-price-field">
+                                            <label for="order-stop-price" class="form-label">Stop Price</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="order-stop-price" step="0.01" min="0.01">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="order-duration" class="form-label">Time in Force</label>
+                                            <select class="form-select" id="order-duration" required>
+                                                <option value="day">Day</option>
+                                                <option value="gtc">Good Till Canceled</option>
+                                                <option value="opg">Market on Open</option>
+                                                <option value="cls">Market on Close</option>
+                                                <option value="ioc">Immediate or Cancel</option>
+                                                <option value="fok">Fill or Kill</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="order-broker" class="form-label">Broker</label>
+                                            <select class="form-select" id="order-broker" required>
+                                                <option value="auto">Auto-select (Default)</option>
+                                                <option value="alpaca">Alpaca</option>
+                                                <option value="interactive_brokers">Interactive Brokers</option>
+                                                <option value="td_ameritrade">TD Ameritrade</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <h6>Risk Management</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="enable-stop-loss" checked>
+                                                <label class="form-check-label" for="enable-stop-loss">Enable Stop Loss</label>
+                                            </div>
+                                            <div class="input-group mt-2">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="stop-loss-price" step="0.01" min="0.01">
+                                                <span class="input-group-text">or</span>
+                                                <input type="number" class="form-control" id="stop-loss-percent" step="0.1" min="0.1" value="2.0">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="enable-take-profit" checked>
+                                                <label class="form-check-label" for="enable-take-profit">Enable Take Profit</label>
+                                            </div>
+                                            <div class="input-group mt-2">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="take-profit-price" step="0.01" min="0.01">
+                                                <span class="input-group-text">or</span>
+                                                <input type="number" class="form-control" id="take-profit-percent" step="0.1" min="0.1" value="5.0">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="enable-trailing-stop">
+                                                <label class="form-check-label" for="enable-trailing-stop">Enable Trailing Stop</label>
+                                            </div>
+                                            <div class="input-group mt-2">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="trailing-stop-amount" step="0.01" min="0.01">
+                                                <span class="input-group-text">or</span>
+                                                <input type="number" class="form-control" id="trailing-stop-percent" step="0.1" min="0.1" value="1.5">
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="position-sizing" class="form-label">Position Sizing</label>
+                                            <select class="form-select" id="position-sizing">
+                                                <option value="fixed">Fixed Quantity</option>
+                                                <option value="percent_account">% of Account</option>
+                                                <option value="risk_based" selected>Risk-Based</option>
+                                                <option value="kelly">Kelly Criterion</option>
+                                            </select>
+                                            <div class="input-group mt-2" id="position-sizing-value-container">
+                                                <input type="number" class="form-control" id="position-sizing-value" step="0.1" min="0.1" value="1.0">
+                                                <span class="input-group-text">% Risk</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <button type="button" class="btn btn-outline-secondary me-md-2" id="calculate-order">Calculate</button>
+                                        <button type="submit" class="btn btn-primary">Place Order</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Order Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="order-summary">
+                                    <p class="text-muted">Complete the order form to see a summary</p>
+                                </div>
+                                <div id="order-risk-analysis" class="d-none">
+                                    <hr>
+                                    <h6>Risk Analysis</h6>
+                                    <table class="table table-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td>Max Loss</td>
+                                                <td id="max-loss">$0.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Max Gain</td>
+                                                <td id="max-gain">$0.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Risk/Reward Ratio</td>
+                                                <td id="risk-reward">0.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>% of Portfolio</td>
+                                                <td id="portfolio-percent">0.00%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="progress mb-3">
+                                        <div id="risk-meter" class="progress-bar bg-success" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted">Risk Level: <span id="risk-level">Low</span></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Trading Strategies</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-auto-trading">
+                                    <label class="form-check-label" for="enable-auto-trading">Enable Automated Trading</label>
+                                </div>
+                                <select class="form-select mb-3" id="strategy-select" disabled>
+                                    <option value="momentum">Momentum Strategy</option>
+                                    <option value="mean_reversion">Mean Reversion</option>
+                                    <option value="breakout">Breakout Strategy</option>
+                                    <option value="trend_following">Trend Following</option>
+                                    <option value="insider_signals" selected>Insider Trading Signals</option>
+                                </select>
+                                <div class="d-grid">
+                                    <button class="btn btn-outline-primary" type="button" id="configure-strategy" disabled>Configure Strategy</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Circuit Breakers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-circuit-breakers" checked>
+                                    <label class="form-check-label" for="enable-circuit-breakers">Enable Circuit Breakers</label>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="daily-loss-limit" class="form-label">Daily Loss Limit</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="daily-loss-limit" value="3.0" step="0.1" min="0.1">
+                                        <span class="input-group-text">% of Portfolio</span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="max-drawdown" class="form-label">Max Drawdown</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="max-drawdown" value="10.0" step="0.1" min="0.1">
+                                        <span class="input-group-text">% of Portfolio</span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="market-volatility" class="form-label">Market Volatility Threshold</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="market-volatility" value="2.5" step="0.1" min="0.1">
+                                        <span class="input-group-text">VIX Multiple</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Active Orders</h5>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary active">All</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Open</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Filled</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Canceled</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Date/Time</th>
+                                                <th>Symbol</th>
+                                                <th>Type</th>
+                                                <th>Side</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="active-orders">
+                                            <tr>
+                                                <td>ORD-12345</td>
+                                                <td>2025-09-04 15:30:22</td>
+                                                <td>AAPL</td>
+                                                <td>Limit</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>50</td>
+                                                <td>$172.50</td>
+                                                <td><span class="badge bg-warning">Open</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>ORD-12344</td>
+                                                <td>2025-09-04 14:22:15</td>
+                                                <td>MSFT</td>
+                                                <td>Market</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>25</td>
+                                                <td>$345.67</td>
+                                                <td><span class="badge bg-success">Filled</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-secondary">Details</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>ORD-12343</td>
+                                                <td>2025-09-04 13:45:30</td>
+                                                <td>TSLA</td>
+                                                <td>Stop</td>
+                                                <td><span class="badge bg-danger">Sell</span></td>
+                                                <td>15</td>
+                                                <td>$240.00</td>
+                                                <td><span class="badge bg-warning">Open</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>ORD-12342</td>
+                                                <td>2025-09-04 11:15:42</td>
+                                                <td>GOOGL</td>
+                                                <td>Limit</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>10</td>
+                                                <td>$140.25</td>
+                                                <td><span class="badge bg-secondary">Canceled</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-secondary">Details</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content d-none" id="signals-page">
+                <h2>Trading Signals</h2>
+                <div class="row mt-4">
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Active Signals</h5>
+                                <div>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary active">All</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Buy</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sell</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">High Confidence</button>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="refresh-signals">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Symbol</th>
+                                                <th>Signal Type</th>
+                                                <th>Direction</th>
+                                                <th>Confidence</th>
+                                                <th>Generated</th>
+                                                <th>Expiration</th>
+                                                <th>Source</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="active-signals">
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="stock-icon me-2 bg-primary text-white rounded px-2">AAPL</div>
+                                                        <div>
+                                                            <strong>Apple Inc.</strong>
+                                                            <div class="small text-muted">Technology</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Insider Buy</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1" style="height: 6px;">
+                                                            <div class="progress-bar bg-success" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                        <span class="ms-2">85%</span>
+                                                    </div>
+                                                </td>
+                                                <td>2 hours ago</td>
+                                                <td>24 hours</td>
+                                                <td>Form 4</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Trade</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Dismiss</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="stock-icon me-2 bg-info text-white rounded px-2">MSFT</div>
+                                                        <div>
+                                                            <strong>Microsoft Corp.</strong>
+                                                            <div class="small text-muted">Technology</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Earnings Beat</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1" style="height: 6px;">
+                                                            <div class="progress-bar bg-success" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                        <span class="ms-2">92%</span>
+                                                    </div>
+                                                </td>
+                                                <td>5 hours ago</td>
+                                                <td>48 hours</td>
+                                                <td>Earnings Report</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Trade</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Dismiss</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="stock-icon me-2 bg-danger text-white rounded px-2">TSLA</div>
+                                                        <div>
+                                                            <strong>Tesla Inc.</strong>
+                                                            <div class="small text-muted">Automotive</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Insider Sell</td>
+                                                <td><span class="badge bg-danger">Sell</span></td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1" style="height: 6px;">
+                                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 68%" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                        <span class="ms-2">68%</span>
+                                                    </div>
+                                                </td>
+                                                <td>1 day ago</td>
+                                                <td>12 hours</td>
+                                                <td>Form 4</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Trade</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Dismiss</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="stock-icon me-2 bg-success text-white rounded px-2">NVDA</div>
+                                                        <div>
+                                                            <strong>NVIDIA Corp.</strong>
+                                                            <div class="small text-muted">Semiconductors</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Analyst Upgrade</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1" style="height: 6px;">
+                                                            <div class="progress-bar bg-success" role="progressbar" style="width: 78%" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                        <span class="ms-2">78%</span>
+                                                    </div>
+                                                </td>
+                                                <td>3 hours ago</td>
+                                                <td>36 hours</td>
+                                                <td>Goldman Sachs</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Trade</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Dismiss</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Signal History</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search signals..." id="search-signals">
+                                        <select class="form-select" id="signal-type-filter" style="max-width: 150px;">
+                                            <option value="all">All Types</option>
+                                            <option value="insider">Insider</option>
+                                            <option value="earnings">Earnings</option>
+                                            <option value="analyst">Analyst</option>
+                                            <option value="technical">Technical</option>
+                                        </select>
+                                        <select class="form-select" id="signal-result-filter" style="max-width: 150px;">
+                                            <option value="all">All Results</option>
+                                            <option value="profitable">Profitable</option>
+                                            <option value="loss">Loss</option>
+                                            <option value="pending">Pending</option>
+                                        </select>
+                                        <button class="btn btn-outline-secondary" type="button">Filter</button>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Symbol</th>
+                                                <th>Signal</th>
+                                                <th>Direction</th>
+                                                <th>Confidence</th>
+                                                <th>Result</th>
+                                                <th>P/L</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="signal-history">
+                                            <tr>
+                                                <td>2025-09-03</td>
+                                                <td>AMZN</td>
+                                                <td>Insider Buy</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>89%</td>
+                                                <td><span class="badge bg-success">Profitable</span></td>
+                                                <td class="text-success">+4.2%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-09-02</td>
+                                                <td>META</td>
+                                                <td>Earnings Beat</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>75%</td>
+                                                <td><span class="badge bg-success">Profitable</span></td>
+                                                <td class="text-success">+2.8%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-09-01</td>
+                                                <td>NFLX</td>
+                                                <td>Analyst Downgrade</td>
+                                                <td><span class="badge bg-danger">Sell</span></td>
+                                                <td>65%</td>
+                                                <td><span class="badge bg-danger">Loss</span></td>
+                                                <td class="text-danger">-1.5%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-08-31</td>
+                                                <td>GOOGL</td>
+                                                <td>Technical Pattern</td>
+                                                <td><span class="badge bg-success">Buy</span></td>
+                                                <td>72%</td>
+                                                <td><span class="badge bg-success">Profitable</span></td>
+                                                <td class="text-success">+3.1%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-08-30</td>
+                                                <td>JPM</td>
+                                                <td>Insider Sell</td>
+                                                <td><span class="badge bg-danger">Sell</span></td>
+                                                <td>81%</td>
+                                                <td><span class="badge bg-success">Profitable</span></td>
+                                                <td class="text-success">+2.3%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <nav aria-label="Signal history pagination">
+                                    <ul class="pagination justify-content-center">
+                                        <li class="page-item disabled">
+                                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                        </li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">Next</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Signal Performance</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100 border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-muted mb-2">Success Rate</h6>
+                                                <div class="display-6 text-success">78%</div>
+                                                <div class="mt-2 small text-muted">Last 30 days</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100 border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-muted mb-2">Avg. Return</h6>
+                                                <div class="display-6 text-success">+2.4%</div>
+                                                <div class="mt-2 small text-muted">Per signal</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <h6>Signal Type Performance</h6>
+                                <div class="mb-3">
+                                    <canvas id="signal-type-chart" height="200"></canvas>
+                                </div>
+                                
+                                <h6>Monthly Performance</h6>
+                                <div class="mb-3">
+                                    <canvas id="monthly-signal-chart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Signal Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-auto-trading" checked>
+                                    <label class="form-check-label" for="enable-auto-trading">Enable Auto-Trading</label>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Signal Sources</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="insider-signals" checked>
+                                        <label class="form-check-label" for="insider-signals">Insider Trading</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="earnings-signals" checked>
+                                        <label class="form-check-label" for="earnings-signals">Earnings Reports</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="analyst-signals" checked>
+                                        <label class="form-check-label" for="analyst-signals">Analyst Ratings</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="technical-signals" checked>
+                                        <label class="form-check-label" for="technical-signals">Technical Patterns</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="min-confidence" class="form-label">Minimum Confidence</label>
+                                    <div class="d-flex align-items-center">
+                                        <input type="range" class="form-range flex-grow-1" id="min-confidence" min="50" max="95" step="5" value="70">
+                                        <span class="ms-2" id="confidence-value">70%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="signal-expiry" class="form-label">Signal Expiry</label>
+                                    <select class="form-select" id="signal-expiry">
+                                        <option value="12">12 hours</option>
+                                        <option value="24" selected>24 hours</option>
+                                        <option value="48">48 hours</option>
+                                        <option value="72">72 hours</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-primary" id="save-signal-settings">Save Settings</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Signal Alerts</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-email-alerts" checked>
+                                    <label class="form-check-label" for="enable-email-alerts">Email Alerts</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-sms-alerts">
+                                    <label class="form-check-label" for="enable-sms-alerts">SMS Alerts</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-push-alerts" checked>
+                                    <label class="form-check-label" for="enable-push-alerts">Push Notifications</label>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="alert-frequency" class="form-label">Alert Frequency</label>
+                                    <select class="form-select" id="alert-frequency">
+                                        <option value="immediate">Immediate</option>
+                                        <option value="hourly" selected>Hourly Digest</option>
+                                        <option value="daily">Daily Digest</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-primary" id="save-alert-settings">Save Alert Settings</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content d-none" id="broker-status-page">
+                <h2>Broker Status</h2>
+                <div class="row mt-4">
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Broker Connections</h5>
+                                <div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="refresh-broker-status">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="test-all-connections">
+                                        Test All Connections
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Broker</th>
+                                                <th>Status</th>
+                                                <th>Latency</th>
+                                                <th>Last Check</th>
+                                                <th>API Version</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="broker-connections">
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="broker-icon me-2">🏛️</div>
+                                                        <div>
+                                                            <strong>Alpaca</strong>
+                                                            <div class="small text-muted">Primary</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-success">Connected</span></td>
+                                                <td>45ms</td>
+                                                <td>Just now</td>
+                                                <td>v2.0</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Test</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Disconnect</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="broker-icon me-2">🏛️</div>
+                                                        <div>
+                                                            <strong>Interactive Brokers</strong>
+                                                            <div class="small text-muted">Secondary</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-warning">Degraded</span></td>
+                                                <td>320ms</td>
+                                                <td>2 min ago</td>
+                                                <td>v1.5</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Test</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Disconnect</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="broker-icon me-2">🏛️</div>
+                                                        <div>
+                                                            <strong>TD Ameritrade</strong>
+                                                            <div class="small text-muted">Tertiary</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-danger">Disconnected</span></td>
+                                                <td>--</td>
+                                                <td>10 min ago</td>
+                                                <td>v3.0</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Test</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-success">Connect</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="broker-icon me-2">📊</div>
+                                                        <div>
+                                                            <strong>YFinance API</strong>
+                                                            <div class="small text-muted">Market Data</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="badge bg-success">Connected</span></td>
+                                                <td>78ms</td>
+                                                <td>1 min ago</td>
+                                                <td>v1.0</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm" role="group">
+                                                        <button type="button" class="btn btn-outline-primary">Test</button>
+                                                        <button type="button" class="btn btn-outline-secondary">Details</button>
+                                                        <button type="button" class="btn btn-outline-danger">Disconnect</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Connection Logs</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="input-group">
+                                        <select class="form-select" id="log-filter">
+                                            <option value="all">All Brokers</option>
+                                            <option value="alpaca">Alpaca</option>
+                                            <option value="interactive_brokers">Interactive Brokers</option>
+                                            <option value="td_ameritrade">TD Ameritrade</option>
+                                            <option value="yfinance">YFinance API</option>
+                                        </select>
+                                        <select class="form-select" id="log-level">
+                                            <option value="all">All Levels</option>
+                                            <option value="info">Info</option>
+                                            <option value="warning">Warning</option>
+                                            <option value="error">Error</option>
+                                            <option value="critical">Critical</option>
+                                        </select>
+                                        <button class="btn btn-outline-secondary" type="button" id="clear-logs">Clear</button>
+                                    </div>
+                                </div>
+                                <div class="connection-logs" id="connection-logs" style="height: 300px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; background-color: #f8f9fa; padding: 10px; border-radius: 5px;">
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:45:12]</span> <span class="text-success">[INFO]</span> <span class="text-primary">[Alpaca]</span> Connection established successfully</div>
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:44:30]</span> <span class="text-warning">[WARNING]</span> <span class="text-primary">[Interactive Brokers]</span> High latency detected (320ms)</div>
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:40:05]</span> <span class="text-danger">[ERROR]</span> <span class="text-primary">[TD Ameritrade]</span> Connection failed: Authentication error</div>
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:39:22]</span> <span class="text-success">[INFO]</span> <span class="text-primary">[YFinance API]</span> Connection established successfully</div>
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:38:45]</span> <span class="text-success">[INFO]</span> <span class="text-primary">[Failover Manager]</span> Automatic failover system initialized</div>
+                                    <div class="log-entry"><span class="text-muted">[2025-09-04 15:38:30]</span> <span class="text-success">[INFO]</span> <span class="text-primary">[System]</span> Broker connection manager started</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">System Health</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100 border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-muted mb-2">Overall Status</h6>
+                                                <div class="display-6 text-success">Good</div>
+                                                <div class="mt-2">
+                                                    <div class="progress">
+                                                        <div class="progress-bar bg-success" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100 border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-muted mb-2">Failover Status</h6>
+                                                <div class="display-6 text-success">Active</div>
+                                                <div class="mt-2 small text-muted">Auto-failover enabled</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <h6>API Rate Limits</h6>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Alpaca</span>
+                                        <span>23/200</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 12%" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Interactive Brokers</span>
+                                        <span>156/200</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 78%" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>TD Ameritrade</span>
+                                        <span>0/120</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>YFinance API</span>
+                                        <span>45/100</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 45%" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Failover Configuration</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="enable-auto-failover" checked>
+                                    <label class="form-check-label" for="enable-auto-failover">Enable Automatic Failover</label>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="failover-latency-threshold" class="form-label">Latency Threshold</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="failover-latency-threshold" value="500" min="100" step="10">
+                                        <span class="input-group-text">ms</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="failover-retry-attempts" class="form-label">Retry Attempts</label>
+                                    <input type="number" class="form-control" id="failover-retry-attempts" value="3" min="1" max="10" step="1">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="broker-priority" class="form-label">Broker Priority</label>
+                                    <select class="form-select mb-2" id="broker-priority">
+                                        <option value="alpaca">Alpaca</option>
+                                        <option value="interactive_brokers">Interactive Brokers</option>
+                                        <option value="td_ameritrade">TD Ameritrade</option>
+                                    </select>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-sm btn-outline-secondary" id="move-up">Move Up</button>
+                                        <button class="btn btn-sm btn-outline-secondary" id="move-down">Move Down</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-primary" id="save-failover-config">Save Configuration</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Add New Broker</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="new-broker-type" class="form-label">Broker Type</label>
+                                    <select class="form-select" id="new-broker-type">
+                                        <option value="alpaca">Alpaca</option>
+                                        <option value="interactive_brokers">Interactive Brokers</option>
+                                        <option value="td_ameritrade">TD Ameritrade</option>
+                                        <option value="custom">Custom API</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="new-broker-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="new-broker-name" placeholder="My Broker">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="new-broker-api-key" class="form-label">API Key</label>
+                                    <input type="password" class="form-control" id="new-broker-api-key">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="new-broker-api-secret" class="form-label">API Secret</label>
+                                    <input type="password" class="form-control" id="new-broker-api-secret">
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-success" id="add-new-broker">Add Broker</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "total_tests": 3,
+  "total_passed": 3,
+  "total_failed": 0,
+  "total_errors": 0,
+  "total_skipped": 0,
+  "duration": 0.0,
+  "test_results": {
+    "TestHealthEndpoint": {
+      "success": true,
+      "tests_run": 2
+    },
+    "TestMetricsEndpoint": {
+      "success": true,
+      "tests_run": 1
+    }
+  }
+}

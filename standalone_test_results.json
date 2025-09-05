@@ -1,0 +1,26 @@
+{
+  "success": false,
+  "total_tests": 0,
+  "total_passed": 0,
+  "total_failed": 0,
+  "total_errors": 0,
+  "total_skipped": 0,
+  "duration": 0.39,
+  "test_results": {
+    "tests/api/v1/endpoints/test_health.py": {
+      "success": false,
+      "error": "Failed to run test"
+    },
+    "tests/middleware/test_metrics_standalone.py": {
+      "success": true,
+      "tests_run": 0,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failures": [],
+      "errors_list": [],
+      "skipped_tests": []
+    }
+  }
+}

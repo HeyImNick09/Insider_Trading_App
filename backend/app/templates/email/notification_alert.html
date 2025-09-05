@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insider Trading Alert</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #2196f3;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            color: white;
+            margin: 0;
+        }
+        .content {
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .alert-box {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        .transaction-type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+        }
+        .purchase {
+            background-color: #4caf50;
+        }
+        .sale {
+            background-color: #f44336;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Insider Trading Alert</h1>
+        </div>
+        <div class="content">
+            <p>Hello {{ user_name }},</p>
+            <p>We've detected a significant insider trading activity that matches your alert criteria:</p>
+            
+            <div class="alert-box">
+                <h3>{{ company_name }}</h3>
+                <p>
+                    <span class="transaction-type {% if 'purchase' in transaction_type.lower() %}purchase{% else %}sale{% endif %}">
+                        {{ transaction_type }}
+                    </span>
+                </p>
+                <table>
+                    <tr>
+                        <th>Insider</th>
+                        <td>{{ insider_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Shares</th>
+                        <td>{{ shares }}</td>
+                    </tr>
+                    <tr>
+                        <th>Price Per Share</th>
+                        <td>${{ "%.2f"|format(price_per_share) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Total Value</th>
+                        <td>${{ "%.2f"|format(total_value) }}</td>
+                    </tr>
+                    <tr>
+                        <th>Filing Date</th>
+                        <td>{{ filing_date }}</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <p>For more details and to view all your alerts, visit your dashboard:</p>
+            <p style="text-align: center;">
+                <a href="{{ dashboard_link }}" class="button">View Dashboard</a>
+            </p>
+            
+            <p>Stay informed about insider activities in your watchlist companies!</p>
+            <p>Best regards,<br>The {{ company_name }} Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; {{ company_name }}. All rights reserved.</p>
+            <p>
+                To manage your notification preferences, 
+                <a href="{{ dashboard_link }}/alert-settings">click here</a>.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

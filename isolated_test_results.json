@@ -1,0 +1,29 @@
+{
+  "success": false,
+  "total_tests": 2,
+  "total_passed": 0,
+  "total_failed": 0,
+  "total_errors": 2,
+  "total_skipped": 0,
+  "duration": 0.0,
+  "test_results": {
+    "TestHealthEndpoint": {
+      "success": false,
+      "tests_run": 2,
+      "passed": 0,
+      "failed": 0,
+      "errors": [
+        {
+          "test": "test_health_check_healthy (__main__.TestHealthEndpoint.test_health_check_healthy)",
+          "message": "Traceback (most recent call last):\n  File \"C:\\Users\\nickp\\CascadeProjects\\Project_8_MASTERWORLDPLAN!!!\\NewProkect\\insider-trading-app\\run_isolated_tests.py\", line 86, in setUp\n    self.client = TestClient(app=self.app)\n                  ~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\nickp\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\testclient.py\", line 429, in __init__\n    super().__init__(\n    ~~~~~~~~~~~~~~~~^\n        app=self.app,\n        ^^^^^^^^^^^^^\n    ...<4 lines>...\n        cookies=cookies,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\nTypeError: Client.__init__() got an unexpected keyword argument 'app'\n"
+        },
+        {
+          "test": "test_metrics_endpoint (__main__.TestHealthEndpoint.test_metrics_endpoint)",
+          "message": "Traceback (most recent call last):\n  File \"C:\\Users\\nickp\\CascadeProjects\\Project_8_MASTERWORLDPLAN!!!\\NewProkect\\insider-trading-app\\run_isolated_tests.py\", line 86, in setUp\n    self.client = TestClient(app=self.app)\n                  ~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\nickp\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\starlette\\testclient.py\", line 429, in __init__\n    super().__init__(\n    ~~~~~~~~~~~~~~~~^\n        app=self.app,\n        ^^^^^^^^^^^^^\n    ...<4 lines>...\n        cookies=cookies,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\nTypeError: Client.__init__() got an unexpected keyword argument 'app'\n"
+        }
+      ],
+      "skipped": 0,
+      "failures": []
+    }
+  }
+}
