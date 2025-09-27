@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Insider Trading Alpaca Paper Trading</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link href="/static/css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>Insider Trading App
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signals">Signals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/trades">Trades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/settings">Settings</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link" id="market-status">
+                            <i class="fas fa-circle text-success me-1"></i>Market Open
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <h1 class="h3 mb-4 text-gray-800">Trading Settings</h1>
+        
+        <!-- Settings Form -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Trading Parameters</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="settings-form">
+                            <!-- API Settings -->
+                            <h5 class="mb-3">API Settings</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="api-key" class="form-label">API Key</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="api-key" placeholder="Enter your Alpaca API key">
+                                        <button class="btn btn-outline-secondary" type="button" id="toggle-api-key">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="api-secret" class="form-label">API Secret</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="api-secret" placeholder="Enter your Alpaca API secret">
+                                        <button class="btn btn-outline-secondary" type="button" id="toggle-api-secret">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="paper-trading" checked>
+                                        <label class="form-check-label" for="paper-trading">Use Paper Trading</label>
+                                    </div>
+                                    <small class="text-muted">Recommended for testing strategies</small>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <!-- Position Sizing -->
+                            <h5 class="mb-3">Position Sizing</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="max-position-size" class="form-label">Max Position Size (% of Portfolio)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="max-position-size" min="0.01" max="1" step="0.01" value="0.10">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Maximum percentage of portfolio to allocate to a single position</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="max-positions" class="form-label">Max Positions</label>
+                                    <input type="number" class="form-control" id="max-positions" min="1" max="100" value="10">
+                                    <small class="text-muted">Maximum number of open positions at any time</small>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <!-- Risk Management -->
+                            <h5 class="mb-3">Risk Management</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="stop-loss-percent" class="form-label">Default Stop Loss (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="stop-loss-percent" min="0.01" max="0.5" step="0.01" value="0.05">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Default stop loss percentage (will be adjusted based on signal confidence)</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="take-profit-percent" class="form-label">Default Take Profit (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="take-profit-percent" min="0.01" max="1" step="0.01" value="0.15">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Default take profit percentage (will be adjusted based on signal confidence)</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="circuit-breaker-daily-loss" class="form-label">Circuit Breaker Daily Loss (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="circuit-breaker-daily-loss" min="0.01" max="0.2" step="0.01" value="0.03">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Daily loss percentage that triggers circuit breaker</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="circuit-breaker-max-drawdown" class="form-label">Circuit Breaker Max Drawdown (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="circuit-breaker-max-drawdown" min="0.05" max="0.5" step="0.01" value="0.15">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Maximum drawdown percentage that triggers circuit breaker</small>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <!-- Signal Evaluation -->
+                            <h5 class="mb-3">Signal Evaluation</h5>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="min-confidence" class="form-label">Minimum Confidence</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="min-confidence" min="0.1" max="1" step="0.05" value="0.7">
+                                        <span class="input-group-text">0-1</span>
+                                    </div>
+                                    <small class="text-muted">Minimum confidence score for signals (0-1)</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="min-signal-age" class="form-label">Minimum Signal Age (minutes)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="min-signal-age" min="0" max="60" step="1" value="5">
+                                        <span class="input-group-text">min</span>
+                                    </div>
+                                    <small class="text-muted">Minimum age of signal before trading</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="max-signal-age" class="form-label">Maximum Signal Age (hours)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="max-signal-age" min="1" max="72" step="1" value="24">
+                                        <span class="input-group-text">hours</span>
+                                    </div>
+                                    <small class="text-muted">Maximum age of signal to consider</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="max-sector-exposure" class="form-label">Max Sector Exposure (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="max-sector-exposure" min="0.1" max="1" step="0.05" value="0.25">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <small class="text-muted">Maximum exposure per sector</small>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <!-- Preferred Signal Types -->
+                            <h5 class="mb-3">Preferred Signal Types</h5>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signal-insider-buy" checked>
+                                        <label class="form-check-label" for="signal-insider-buy">Insider Buy</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signal-earnings-beat" checked>
+                                        <label class="form-check-label" for="signal-earnings-beat">Earnings Beat</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signal-analyst-upgrade" checked>
+                                        <label class="form-check-label" for="signal-analyst-upgrade">Analyst Upgrade</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signal-price-target-increase">
+                                        <label class="form-check-label" for="signal-price-target-increase">Price Target Increase</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signal-institutional-buying">
+                                        <label class="form-check-label" for="signal-institutional-buying">Institutional Buying</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                    <button type="button" class="btn btn-secondary ms-2" id="reset-defaults">Reset to Defaults</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Info -->
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Settings Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>Configure your trading parameters to optimize your paper trading strategy. These settings control:</p>
+                        <ul>
+                            <li><strong>Position Sizing:</strong> How much of your portfolio to allocate to each trade</li>
+                            <li><strong>Risk Management:</strong> Stop-loss, take-profit, and circuit breaker parameters</li>
+                            <li><strong>Signal Evaluation:</strong> Criteria for filtering and ranking signals</li>
+                            <li><strong>Preferred Signal Types:</strong> Types of signals to prioritize</li>
+                        </ul>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Settings are saved locally in your browser. For security, API keys are not stored on our servers.
+                        </div>
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Changes to settings will take effect immediately for new trades. Existing positions will not be affected.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- API Status -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">API Connection Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div id="api-status-indicator" class="status-indicator status-active me-2"></div>
+                            <div id="api-status-text">Connected to Alpaca Paper Trading API</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary" id="test-connection">Test Connection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+            <div class="copyright text-center my-auto">
+                <span>Insider Trading App - Alpaca Paper Trading Integration</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/static/js/settings.js"></script>
+</body>
+</html>

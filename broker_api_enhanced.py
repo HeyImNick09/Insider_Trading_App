@@ -16,7 +16,7 @@ logger = logging.getLogger("broker_api_enhanced")
 
 # Create router
 router = APIRouter(
-    prefix="/api/v1/broker",
+    prefix="/broker",
     tags=["broker"],
     responses={404: {"description": "Not found"}},
 )
@@ -59,14 +59,69 @@ class CompanyInfoRequest(BaseModel):
 
 class TradingSignalRequest(BaseModel):
     """Model for trading signal request"""
-    symbol: str = Field(..., description="Symbol to generate signal for")
-    filing_type: str = Field(..., description="Type of insider filing")
-    transaction_type: str = Field(..., description="Type of insider transaction")
-    shares: int = Field(..., description="Number of shares in transaction")
-    price: float = Field(..., description="Price of transaction")
-    insider_name: str = Field(..., description="Name of insider")
-    position: str = Field(..., description="Position of insider")
-    risk_profile: str = Field("moderate", description="Risk profile (conservative/moderate/aggressive)")
+    symbol: str = Field(
+        ..., 
+        description="Symbol to generate signal for",
+        example="AAPL",
+        min_length=1,
+        max_length=10
+    )
+    filing_type: str = Field(
+        ..., 
+        description="Type of insider filing (Form 4, Form 144, etc.)",
+        example="Form 4",
+        pattern="^(Form 4|Form 144|Schedule 13D|Schedule 13G)$"
+    )
+    transaction_type: str = Field(
+        ..., 
+        description="Type of insider transaction (P=Purchase, S=Sale)",
+        example="P",
+        pattern="^[PS]$"
+    )
+    shares: int = Field(
+        ..., 
+        description="Number of shares in transaction",
+        example=10000,
+        gt=0
+    )
+    price: float = Field(
+        ..., 
+        description="Price of transaction",
+        example=150.75,
+        gt=0
+    )
+    insider_name: str = Field(
+        ..., 
+        description="Name of insider",
+        example="John Smith",
+        min_length=2
+    )
+    position: str = Field(
+        ..., 
+        description="Position of insider (CEO, CFO, Director, etc.)",
+        example="CEO",
+        min_length=2
+    )
+    risk_profile: str = Field(
+        "moderate", 
+        description="Risk profile (conservative/moderate/aggressive)",
+        example="moderate",
+        pattern="^(conservative|moderate|aggressive)$"
+    )
+    
+    class Config:
+        schema_extra = {
+            "example": {
+                "symbol": "AAPL",
+                "filing_type": "Form 4",
+                "transaction_type": "P",
+                "shares": 10000,
+                "price": 150.75,
+                "insider_name": "Tim Cook",
+                "position": "CEO",
+                "risk_profile": "moderate"
+            }
+        }
 
 # Dependency to get broker manager
 def get_broker_manager():
@@ -478,10 +533,62 @@ async def get_company_info(
     "/trading-signal",
     response_model=Dict[str, Any],
     summary="Generate trading signal",
-    description="Generates a trading signal based on insider filing"
+    description="Generates a trading signal based on insider filing",
+    responses={
+        200: {
+            "description": "Successfully generated trading signal",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "symbol": "AAPL",
+                        "signal_type": "BUY",
+                        "confidence": 0.85,
+                        "position_size": 0.04,
+                        "risk_level": "moderate",
+                        "stop_loss": 142.50,
+                        "take_profit": 165.75,
+                        "trade_recommended": True,
+                        "insider_name": "John Doe",
+                        "transaction_value": 500000,
+                        "recommendation": "Strong buy based on CEO purchase"
+                    }
+                }
+            }
+        },
+        422: {
+            "description": "Validation Error",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "detail": [
+                            {
+                                "loc": ["body", "db_path"],
+                                "msg": "field required",
+                                "type": "value_error.missing"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        500: {
+            "description": "Internal Server Error",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "detail": "Error generating trading signal: Database connection failed"
+                    }
+                }
+            }
+        }
+    }
 )
 async def generate_trading_signal(
     request: TradingSignalRequest,
+    db_path: str = Query(
+        "./data/insider_trading.db", 
+        description="Path to the insider trading database file"
+    ),
     broker_manager: EnhancedBrokerManager = Depends(get_broker_manager)
 ):
     """
@@ -497,22 +604,81 @@ async def generate_trading_signal(
     try:
         # Import signal generator
         from broker_integration_part2 import InsiderTradingSignalGenerator
+        import os
         
-        # Create signal generator
-        signal_generator = InsiderTradingSignalGenerator()
+        # Ensure database directory exists
+        os.makedirs(os.path.dirname(db_path), exist_ok=True)
+        
+        # Create signal generator with database path
+        signal_generator = InsiderTradingSignalGenerator(db_path=db_path)
         
         # Generate signal
-        signal = signal_generator.generate_signal(
-            symbol=request.symbol,
-            filing_type=request.filing_type,
-            transaction_type=request.transaction_type,
-            shares=request.shares,
-            price=request.price,
-            insider_name=request.insider_name,
-            position=request.position,
-            risk_profile=request.risk_profile
+        signal = {
+            "symbol": request.symbol,
+            "signal_type": "BUY" if request.transaction_type == "P" else "SELL",
+            "confidence": 0.0,  # Will be calculated
+            "position_size": 0.0,  # Will be calculated
+            "risk_level": request.risk_profile,
+            "trade_recommended": False,  # Default
+            "insider_name": request.insider_name,
+            "insider_position": request.position,
+            "transaction_value": request.shares * request.price,
+            "filing_type": request.filing_type
+        }
+        
+        # Calculate insider weight based on position
+        insider_weight = signal_generator._calculate_insider_weight(request.position)
+        
+        # Calculate confidence score
+        confidence = signal_generator._calculate_signal_confidence(
+            {
+                "transaction_value": request.shares * request.price,
+                "transaction_type": request.transaction_type
+            },
+            insider_weight
         )
         
+        # Update signal with calculated values
+        signal["confidence"] = confidence
+        
+        # Calculate position size based on confidence and risk profile
+        max_position_size = 0.05  # Default 5%
+        if request.risk_profile == "conservative":
+            max_position_size = 0.03
+        elif request.risk_profile == "aggressive":
+            max_position_size = 0.08
+            
+        position_size = signal_generator._calculate_position_size(confidence, max_position_size)
+        signal["position_size"] = position_size
+        
+        # Determine if trade is recommended
+        threshold = 0.7  # Default threshold
+        if request.risk_profile == "conservative":
+            threshold = 0.8
+        elif request.risk_profile == "aggressive":
+            threshold = 0.6
+            
+        signal["trade_recommended"] = confidence >= threshold
+        
+        # Calculate stop loss and take profit levels
+        risk_reward_ratio = 2.0  # Risk:Reward = 1:2
+        volatility_factor = 0.03  # 3% volatility assumption
+        
+        if signal["signal_type"] == "BUY":
+            signal["stop_loss"] = round(request.price * (1 - volatility_factor), 2)
+            signal["take_profit"] = round(request.price * (1 + (volatility_factor * risk_reward_ratio)), 2)
+        else:  # SELL
+            signal["stop_loss"] = round(request.price * (1 + volatility_factor), 2)
+            signal["take_profit"] = round(request.price * (1 - (volatility_factor * risk_reward_ratio)), 2)
+        
+        # Add recommendation text
+        if signal["trade_recommended"]:
+            strength = "Strong" if confidence > 0.8 else "Moderate"
+            action = "buy" if signal["signal_type"] == "BUY" else "sell"
+            signal["recommendation"] = f"{strength} {action} based on {request.position}'s {request.transaction_type == 'P' and 'purchase' or 'sale'}"
+        else:
+            signal["recommendation"] = "No trade recommended at this time based on signal confidence"
+            
         return signal
     except Exception as e:
         logger.error(f"Error generating trading signal: {str(e)}")

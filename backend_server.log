@@ -32,3 +32,442 @@
 2025-09-05 08:54:13,833 - backend_runner - INFO - Press Ctrl+C to stop the server
 2025-09-05 08:54:17,402 - insider_trading_app - INFO - YFinance market data provider initialized
 2025-09-05 08:54:17,402 - insider_trading_app - INFO - Broker manager initialized
+2025-09-08 19:57:46,889 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-08 19:57:46,891 - backend_runner - WARNING - No Alpaca API credentials found. Alpaca broker will not be available.
+2025-09-08 19:57:46,891 - backend_runner - WARNING - No Interactive Brokers API credentials found. IB broker will not be available.
+2025-09-08 19:57:46,892 - backend_runner - WARNING - No TD Ameritrade API credentials found. TD Ameritrade broker will not be available.
+2025-09-08 19:57:46,892 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-08 19:57:46,892 - backend_runner - INFO - Auto-reload is enabled
+2025-09-08 19:57:46,892 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-08 19:57:49,821 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-08 19:57:49,822 - insider_trading_app - INFO - Broker manager initialized
+2025-09-08 20:15:59,944 - insider_trading_app - INFO - Application shutting down
+2025-09-08 20:16:00,791 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-08 20:16:00,791 - insider_trading_app - INFO - Broker manager initialized
+2025-09-08 20:24:39,042 - broker_api_enhanced - ERROR - Error generating trading signal: InsiderTradingSignalGenerator.__init__() missing 1 required positional argument: 'db_path'
+2025-09-08 20:46:20,984 - broker_api_enhanced - ERROR - Error generating trading signal: InsiderTradingSignalGenerator.__init__() missing 1 required positional argument: 'db_path'
+2025-09-08 20:47:59,415 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-08 20:47:59,416 - backend_runner - WARNING - No Alpaca API credentials found. Alpaca broker will not be available.
+2025-09-08 20:47:59,417 - backend_runner - WARNING - No Interactive Brokers API credentials found. IB broker will not be available.
+2025-09-08 20:47:59,417 - backend_runner - WARNING - No TD Ameritrade API credentials found. TD Ameritrade broker will not be available.
+2025-09-08 20:47:59,417 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-08 20:47:59,417 - backend_runner - INFO - Auto-reload is enabled
+2025-09-08 20:47:59,417 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-08 20:51:55,895 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-08 20:51:56,418 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-08 20:51:56,418 - insider_trading_app - INFO - Broker manager initialized
+2025-09-08 21:17:51,817 - insider_trading_app - INFO - Application shutting down
+2025-09-08 22:04:36,868 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-08 22:04:36,870 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-08 22:04:36,870 - backend_runner - INFO - Auto-reload is enabled
+2025-09-08 22:04:36,870 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-08 22:04:37,606 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-08 22:04:38,155 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-08 22:04:38,156 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-08 22:04:38,156 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-08 22:04:38,156 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-08 22:04:38,156 - insider_trading_app - INFO - Broker manager initialized
+2025-09-08 22:31:28,532 - insider_trading_app - INFO - Application shutting down
+2025-09-08 23:31:13,716 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 11:57:51,070 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 12:01:37,531 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 12:13:12,760 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 12:13:12,762 - backend_runner - INFO - Log level set to DEBUG
+2025-09-09 12:13:12,762 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-09 12:13:12,762 - backend_runner - INFO - Auto-reload is enabled
+2025-09-09 12:13:12,762 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-09 12:13:15,919 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-09 12:13:16,471 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-09 12:13:16,472 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-09 12:13:16,472 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-09 12:13:16,472 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-09 12:13:16,472 - insider_trading_app - INFO - Broker manager initialized
+2025-09-09 12:13:22,162 - insider_trading_app - INFO - Application shutting down
+2025-09-09 20:06:49,619 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 20:06:49,629 - backend_runner - INFO - Log level set to DEBUG
+2025-09-09 20:06:49,629 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-09 20:06:49,629 - backend_runner - INFO - Auto-reload is enabled
+2025-09-09 20:06:49,629 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-09 20:06:52,519 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute '__version__'
+2025-09-09 20:06:53,072 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-09 20:06:53,072 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-09 20:06:53,072 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-09 20:06:53,072 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-09 20:06:53,073 - insider_trading_app - INFO - Broker manager initialized
+2025-09-09 20:06:55,729 - insider_trading_app - INFO - Application shutting down
+2025-09-09 20:15:11,408 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 20:15:11,410 - backend_runner - INFO - Log level set to DEBUG
+2025-09-09 20:15:11,410 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-09 20:15:11,411 - backend_runner - INFO - Auto-reload is enabled
+2025-09-09 20:15:11,411 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-09 20:15:12,215 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute '__version__'
+2025-09-09 20:15:12,755 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-09 20:15:12,755 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-09 20:15:12,755 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-09 20:15:12,755 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-09 20:15:12,755 - insider_trading_app - INFO - Broker manager initialized
+2025-09-09 20:47:51,655 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 20:47:51,658 - backend_runner - INFO - Log level set to DEBUG
+2025-09-09 20:47:51,658 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-09 20:47:51,658 - backend_runner - INFO - Auto-reload is enabled
+2025-09-09 20:47:51,658 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-09 20:47:52,510 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-09 20:47:53,053 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-09 20:47:53,053 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-09 20:47:53,053 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-09 20:47:53,053 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-09 20:47:53,053 - insider_trading_app - INFO - Broker manager initialized
+2025-09-09 20:48:01,695 - insider_trading_app - INFO - Application shutting down
+2025-09-09 20:52:35,272 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-09 20:52:35,274 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-09 20:52:35,274 - backend_runner - INFO - Auto-reload is enabled
+2025-09-09 20:52:35,274 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-09 20:52:36,086 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-09 20:52:36,629 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-09 20:52:36,629 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-09 20:52:36,629 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-09 20:52:36,629 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-09 20:52:36,629 - insider_trading_app - INFO - Broker manager initialized
+2025-09-10 20:39:41,798 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-10 20:39:41,807 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-10 20:39:41,807 - backend_runner - INFO - Auto-reload is enabled
+2025-09-10 20:39:41,807 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-10 20:39:44,318 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-10 20:39:44,642 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-10 20:39:45,197 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-10 20:39:45,197 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-10 20:39:45,197 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-10 20:39:45,197 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-10 20:39:45,197 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-10 20:39:45,197 - insider_trading_app - INFO - Broker manager initialized
+2025-09-10 21:08:58,940 - insider_trading_app - INFO - Application shutting down
+2025-09-10 21:15:58,248 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-10 21:15:58,250 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-10 21:15:58,250 - backend_runner - INFO - Auto-reload is enabled
+2025-09-10 21:15:58,250 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-10 21:15:58,951 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-10 21:15:59,006 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-10 21:15:59,545 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-10 21:15:59,545 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-10 21:15:59,545 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-10 21:15:59,545 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-10 21:15:59,545 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-10 21:15:59,545 - insider_trading_app - INFO - Broker manager initialized
+2025-09-10 21:19:04,171 - insider_trading_app - INFO - Application shutting down
+2025-09-10 21:19:04,980 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-10 21:19:05,040 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-10 21:19:05,583 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-10 21:19:05,583 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-10 21:19:05,583 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-10 21:19:05,583 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-10 21:19:05,583 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-10 21:19:05,583 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 16:59:40,612 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 16:59:40,614 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 16:59:40,614 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 16:59:40,615 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 16:59:43,351 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 16:59:43,710 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 16:59:44,621 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 16:59:44,621 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 16:59:44,621 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 16:59:44,621 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 16:59:44,644 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 16:59:44,644 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 16:59:44,644 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 16:59:44,644 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 16:59:44,644 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 16:59:44,644 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:00:14,908 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting account: unauthorized.
+2025-09-11 17:00:14,908 - alpaca_integration.api.routes - ERROR - Error getting paper trading status: unauthorized.
+2025-09-11 17:00:29,282 - signal_filtering_api - ERROR - Error getting signals: name 'signal_types' is not defined
+2025-09-11 17:02:41,937 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:05:37,293 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 17:05:37,296 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 17:05:37,296 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 17:05:37,296 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 17:05:38,030 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 17:05:38,087 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:05:38,743 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:05:38,743 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:05:38,743 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:05:38,743 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:05:38,765 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:05:38,765 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:05:38,765 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:05:38,765 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 17:05:38,765 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:05:38,765 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:06:24,562 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting account: unauthorized.
+2025-09-11 17:06:24,562 - alpaca_integration.api.routes - ERROR - Error getting paper trading status: unauthorized.
+2025-09-11 17:06:26,656 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting account: unauthorized.
+2025-09-11 17:06:26,656 - alpaca_integration.api.routes - ERROR - Error getting account: unauthorized.
+2025-09-11 17:06:28,722 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting positions: unauthorized.
+2025-09-11 17:06:28,722 - alpaca_integration.api.routes - ERROR - Error getting positions: unauthorized.
+2025-09-11 17:06:30,788 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting orders: unauthorized.
+2025-09-11 17:06:30,788 - alpaca_integration.api.routes - ERROR - Error getting orders: unauthorized.
+2025-09-11 17:06:32,877 - alpaca_integration.connectors.alpaca_connector - ERROR - Error placing order for AAPL: unauthorized.
+2025-09-11 17:06:32,877 - alpaca_integration.api.routes - ERROR - Error placing order: unauthorized.
+2025-09-11 17:06:34,955 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:06:34,955 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:06:39,035 - signal_filtering_api - ERROR - Error getting signals: name 'signal_types' is not defined
+2025-09-11 17:06:51,393 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting account: unauthorized.
+2025-09-11 17:06:51,394 - alpaca_integration.api.routes - ERROR - Error getting account: unauthorized.
+2025-09-11 17:06:53,465 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting positions: unauthorized.
+2025-09-11 17:06:53,465 - alpaca_integration.api.routes - ERROR - Error getting positions: unauthorized.
+2025-09-11 17:06:55,548 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:06:55,548 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:08:13,974 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:08:14,828 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 17:08:14,886 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:08:15,542 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:08:15,542 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:08:15,542 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:08:15,542 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:08:15,563 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:08:15,563 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:08:15,563 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:08:15,563 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 17:08:15,563 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:08:15,564 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:11:34,098 - backend_runner - ERROR - Failed to start backend server: [Errno 22] Invalid argument
+2025-09-11 17:13:14,347 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:14:22,875 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 17:14:22,877 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 17:14:22,878 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 17:14:22,878 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 17:14:23,592 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 17:14:23,649 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:14:24,313 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:14:24,313 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:14:24,313 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:14:24,313 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:14:24,335 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:14:24,336 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:14:24,336 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:14:24,336 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 17:14:24,336 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:14:24,336 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:14:51,773 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:14:53,825 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:14:53,825 - alpaca_integration.api.routes - ERROR - Error getting account: 2 validation errors for AccountResponse
+initial_margin
+  Field required [type=missing, input_value={'id': 'mock_account_id',...ange_pct': 0.0344827586}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+maintenance_margin
+  Field required [type=missing, input_value={'id': 'mock_account_id',...ange_pct': 0.0344827586}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+2025-09-11 17:14:55,877 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:14:57,942 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock orders data for testing
+2025-09-11 17:15:00,466 - alpaca_integration.connectors.alpaca_connector - ERROR - Error placing order for AAPL: unauthorized.
+2025-09-11 17:15:00,466 - alpaca_integration.api.routes - ERROR - Error placing order: unauthorized.
+2025-09-11 17:15:02,534 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:15:02,534 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:15:06,630 - signal_filtering_api - ERROR - Error getting signals: 2 validation errors for ConfidenceFilter
+min_confidence
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.11/v/float_type
+max_confidence
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.11/v/float_type
+2025-09-11 17:15:18,966 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:15:18,966 - alpaca_integration.api.routes - ERROR - Error getting account: 2 validation errors for AccountResponse
+initial_margin
+  Field required [type=missing, input_value={'id': 'mock_account_id',...ange_pct': 0.0344827586}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+maintenance_margin
+  Field required [type=missing, input_value={'id': 'mock_account_id',...ange_pct': 0.0344827586}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.11/v/missing
+2025-09-11 17:15:21,034 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:15:23,122 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:15:23,122 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:19:49,544 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:19:50,417 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 17:19:50,472 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:19:51,125 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:19:51,125 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:19:51,125 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:19:51,125 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:19:51,147 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:19:51,147 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:19:51,147 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:19:51,147 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 17:19:51,147 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:19:51,147 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:25:12,565 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 17:25:12,567 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 17:25:12,567 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 17:25:12,567 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 17:25:13,307 - root - WARNING - YFinance package not found. Install with 'pip install yfinance'
+2025-09-11 17:25:13,362 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:25:14,028 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:25:14,028 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:25:14,028 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:25:14,029 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:25:14,050 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:25:14,050 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:25:14,051 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:25:14,051 - yfinance_api - ERROR - YFinance package not installed. Cannot use YFinance API.
+2025-09-11 17:25:14,051 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:25:14,051 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:26:10,613 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:26:12,654 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:26:14,699 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:26:16,737 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock orders data for testing
+2025-09-11 17:26:18,784 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock order data for testing
+2025-09-11 17:26:21,089 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:26:21,089 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:26:25,205 - signal_filtering_api - ERROR - Error getting signals: 2 validation errors for ConfidenceFilter
+min_confidence
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.11/v/float_type
+max_confidence
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.11/v/float_type
+2025-09-11 17:26:37,530 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:26:39,581 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:26:41,654 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:26:41,654 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:27:49,235 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:30:58,528 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 17:30:58,531 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 17:30:58,531 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 17:30:58,531 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 17:30:59,448 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:31:00,113 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:31:00,113 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:31:00,113 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:31:00,113 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:31:00,135 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:31:00,135 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:31:00,135 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:31:00,135 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:31:00,136 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 17:31:51,732 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:31:53,772 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:31:55,825 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:31:57,873 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock orders data for testing
+2025-09-11 17:31:59,914 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock order data for testing
+2025-09-11 17:32:02,227 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:32:02,228 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:32:18,611 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock account data for testing
+2025-09-11 17:32:20,661 - alpaca_integration.connectors.alpaca_connector - INFO - Using mock positions data for testing
+2025-09-11 17:32:22,742 - alpaca_integration.connectors.alpaca_connector - ERROR - Error getting portfolio history: unauthorized.
+2025-09-11 17:32:22,742 - alpaca_integration.utils.performance_tracker - ERROR - Error getting portfolio performance: unauthorized.
+2025-09-11 17:46:11,845 - insider_trading_app - INFO - Application shutting down
+2025-09-11 17:46:12,782 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\nickp\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-09-11 17:46:13,482 - alpaca_integration.connectors.alpaca_connector - INFO - Initialized Alpaca connector with paper trading
+2025-09-11 17:46:13,482 - alpaca_integration.utils.signal_evaluator - INFO - Initialized signal evaluator with min confidence: 0.7
+2025-09-11 17:46:13,482 - alpaca_integration.utils.trade_executor - INFO - Initialized trade executor with max position size: 0.1
+2025-09-11 17:46:13,482 - alpaca_integration.utils.performance_tracker - INFO - Initialized performance tracker
+2025-09-11 17:46:13,504 - insider_trading_app - INFO - Alpaca broker initialized
+2025-09-11 17:46:13,504 - insider_trading_app - INFO - Interactive Brokers broker initialized
+2025-09-11 17:46:13,504 - insider_trading_app - INFO - TD Ameritrade broker initialized
+2025-09-11 17:46:13,504 - insider_trading_app - INFO - YFinance market data provider initialized
+2025-09-11 17:46:13,504 - insider_trading_app - INFO - Broker manager initialized
+2025-09-11 18:06:06,496 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 18:06:06,499 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 18:06:06,499 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 18:06:06,499 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 20:56:52,862 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 20:56:52,865 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 20:56:52,865 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 20:56:52,865 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 21:06:15,211 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 21:06:15,213 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 21:06:15,214 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 21:06:15,214 - backend_runner - INFO - Press Ctrl+C to stop the server
+2025-09-11 21:18:29,285 - backend_runner - INFO - Loading environment variables from C:\Users\nickp\CascadeProjects\Project_8_MASTERWORLDPLAN!!!\New\insider-trading-app\.env
+2025-09-11 21:18:29,287 - backend_runner - INFO - Starting Insider Trading Application backend on 0.0.0.0:8000...
+2025-09-11 21:18:29,287 - backend_runner - INFO - Auto-reload is enabled
+2025-09-11 21:18:29,287 - backend_runner - INFO - Press Ctrl+C to stop the server

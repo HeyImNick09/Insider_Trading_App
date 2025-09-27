@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Trading - Insider Trading Alpaca Paper Trading</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link href="/static/css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>Insider Trading App
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signals">Signals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/manual-trading">Manual Trading</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/settings">Settings</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link" id="market-status">
+                            <i class="fas fa-circle text-success me-1"></i>Market Open
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <h1 class="h3 mb-4 text-gray-800">Manual Trading</h1>
+        
+        <div class="row">
+            <!-- Place Order Card -->
+            <div class="col-lg-6">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Place Order</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="order-form">
+                            <!-- Symbol -->
+                            <div class="mb-3">
+                                <label for="symbol" class="form-label">Symbol</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="symbol" placeholder="Enter stock symbol (e.g., AAPL)" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="get-quote">
+                                        <i class="fas fa-search"></i> Get Quote
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Current Quote -->
+                            <div class="mb-3" id="quote-container" style="display: none;">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title" id="quote-symbol">AAPL</h5>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <p class="mb-1">Bid: <span id="quote-bid">$0.00</span></p>
+                                                <p class="mb-1">Ask: <span id="quote-ask">$0.00</span></p>
+                                            </div>
+                                            <div class="col-6">
+                                                <p class="mb-1">Last: <span id="quote-last">$0.00</span></p>
+                                                <p class="mb-1">Updated: <span id="quote-time">--:--:--</span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Order Type -->
+                            <div class="mb-3">
+                                <label for="order-type" class="form-label">Order Type</label>
+                                <select class="form-select" id="order-type" required>
+                                    <option value="market">Market</option>
+                                    <option value="limit">Limit</option>
+                                    <option value="stop">Stop</option>
+                                    <option value="stop_limit">Stop Limit</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Side -->
+                            <div class="mb-3">
+                                <label class="form-label">Side</label>
+                                <div class="d-flex">
+                                    <div class="form-check form-check-inline flex-fill">
+                                        <input class="form-check-input" type="radio" name="side" id="side-buy" value="buy" checked>
+                                        <label class="form-check-label w-100 text-center py-2 px-4 border rounded bg-success text-white" for="side-buy">
+                                            <i class="fas fa-arrow-up me-2"></i>Buy
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline flex-fill">
+                                        <input class="form-check-input" type="radio" name="side" id="side-sell" value="sell">
+                                        <label class="form-check-label w-100 text-center py-2 px-4 border rounded bg-danger text-white" for="side-sell">
+                                            <i class="fas fa-arrow-down me-2"></i>Sell
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <!-- Quantity -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="quantity" class="form-label">Quantity</label>
+                                    <input type="number" class="form-control" id="quantity" min="1" step="1" required>
+                                </div>
+                                
+                                <!-- Time in Force -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="time-in-force" class="form-label">Time in Force</label>
+                                    <select class="form-select" id="time-in-force" required>
+                                        <option value="day">Day</option>
+                                        <option value="gtc">Good Till Canceled</option>
+                                        <option value="ioc">Immediate or Cancel</option>
+                                        <option value="fok">Fill or Kill</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Price Fields (shown/hidden based on order type) -->
+                            <div id="limit-price-container" class="mb-3" style="display: none;">
+                                <label for="limit-price" class="form-label">Limit Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="limit-price" step="0.01" min="0.01">
+                                </div>
+                            </div>
+                            
+                            <div id="stop-price-container" class="mb-3" style="display: none;">
+                                <label for="stop-price" class="form-label">Stop Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="stop-price" step="0.01" min="0.01">
+                                </div>
+                            </div>
+                            
+                            <!-- Risk Management -->
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="use-risk-management">
+                                    <label class="form-check-label" for="use-risk-management">
+                                        Use Risk Management
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div id="risk-management-container" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="stop-loss-percent" class="form-label">Stop Loss (%)</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="stop-loss-percent" min="0.1" max="50" step="0.1" value="5">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="take-profit-percent" class="form-label">Take Profit (%)</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="take-profit-percent" min="0.1" max="100" step="0.1" value="15">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Order Preview -->
+                            <div class="mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Order Preview</h6>
+                                        <div id="order-preview">
+                                            <p class="mb-1">Please fill out the order form to see a preview.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Place Order
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Info and Open Orders -->
+            <div class="col-lg-6">
+                <!-- Account Info -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Account Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="small font-weight-bold">Portfolio Value</div>
+                                <div id="account-portfolio-value">$0.00</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="small font-weight-bold">Cash</div>
+                                <div id="account-cash">$0.00</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="small font-weight-bold">Buying Power</div>
+                                <div id="account-buying-power">$0.00</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="small font-weight-bold">Equity</div>
+                                <div id="account-equity">$0.00</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" id="refresh-account">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Open Orders -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">Open Orders</h6>
+                        <button class="btn btn-sm btn-outline-primary" id="refresh-orders">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="open-orders-table" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Side</th>
+                                        <th>Qty</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Orders will be loaded here -->
+                                    <tr>
+                                        <td colspan="6" class="text-center">No open orders</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order History -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">Order History</h6>
+                        <button class="btn btn-sm btn-outline-primary" id="refresh-history">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="order-history-table" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Side</th>
+                                        <th>Qty</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Order history will be loaded here -->
+                                    <tr>
+                                        <td colspan="6" class="text-center">No order history</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="order-confirmation-modal" tabindex="-1" aria-labelledby="order-confirmation-modal-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="order-confirmation-modal-label">Confirm Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="order-confirmation-content">
+                    <!-- Order details will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirm-order">Confirm Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+            <div class="copyright text-center my-auto">
+                <span>Insider Trading App - Alpaca Paper Trading Integration</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/static/js/manual_trading.js"></script>
+</body>
+</html>

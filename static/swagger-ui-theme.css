@@ -1,0 +1,245 @@
+/* Custom Swagger UI Theme for Insider Trading Application */
+
+:root {
+  --insider-primary: #1a1a2e;
+  --insider-secondary: #16213e;
+  --insider-accent: #0f3460;
+  --insider-highlight: #e94560;
+  --insider-text: #f5f5f5;
+  --insider-border: #2a2a4a;
+}
+
+/* Header customization */
+.swagger-ui .topbar {
+  background-color: var(--insider-primary);
+  border-bottom: 2px solid var(--insider-highlight);
+}
+
+.swagger-ui .topbar .download-url-wrapper .select-label {
+  color: var(--insider-text);
+}
+
+.swagger-ui .topbar .download-url-wrapper input[type=text] {
+  background: var(--insider-secondary);
+  color: var(--insider-text);
+  border: 1px solid var(--insider-border);
+}
+
+/* Main content area */
+.swagger-ui .info {
+  background-color: var(--insider-secondary);
+  color: var(--insider-text);
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.swagger-ui .info .title {
+  color: var(--insider-text);
+  font-weight: bold;
+}
+
+.swagger-ui .info .title small.version-stamp {
+  background-color: var(--insider-highlight);
+}
+
+.swagger-ui .info a {
+  color: var(--insider-highlight);
+}
+
+.swagger-ui .info a:hover {
+  color: #ff6b81;
+}
+
+/* Operation blocks */
+.swagger-ui .opblock {
+  background: var(--insider-secondary);
+  border: 1px solid var(--insider-border);
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  margin-bottom: 15px;
+}
+
+.swagger-ui .opblock .opblock-summary {
+  border-bottom: 1px solid var(--insider-border);
+}
+
+.swagger-ui .opblock .opblock-summary-method {
+  font-weight: bold;
+}
+
+/* GET operations */
+.swagger-ui .opblock.opblock-get {
+  background-color: rgba(15, 52, 96, 0.1);
+  border-color: #0f3460;
+}
+
+.swagger-ui .opblock.opblock-get .opblock-summary-method {
+  background-color: #0f3460;
+}
+
+/* POST operations */
+.swagger-ui .opblock.opblock-post {
+  background-color: rgba(49, 151, 149, 0.1);
+  border-color: #319795;
+}
+
+.swagger-ui .opblock.opblock-post .opblock-summary-method {
+  background-color: #319795;
+}
+
+/* PUT operations */
+.swagger-ui .opblock.opblock-put {
+  background-color: rgba(236, 153, 75, 0.1);
+  border-color: #ec994b;
+}
+
+.swagger-ui .opblock.opblock-put .opblock-summary-method {
+  background-color: #ec994b;
+}
+
+/* DELETE operations */
+.swagger-ui .opblock.opblock-delete {
+  background-color: rgba(233, 69, 96, 0.1);
+  border-color: #e94560;
+}
+
+.swagger-ui .opblock.opblock-delete .opblock-summary-method {
+  background-color: #e94560;
+}
+
+/* Models section */
+.swagger-ui .model-box {
+  background: var(--insider-secondary);
+  border: 1px solid var(--insider-border);
+}
+
+.swagger-ui section.models {
+  border: 1px solid var(--insider-border);
+  background: var(--insider-secondary);
+}
+
+.swagger-ui section.models.is-open h4 {
+  color: var(--insider-text);
+  border-bottom: 1px solid var(--insider-border);
+}
+
+/* Buttons */
+.swagger-ui .btn {
+  background-color: var(--insider-accent);
+  color: var(--insider-text);
+  border: 1px solid var(--insider-border);
+}
+
+.swagger-ui .btn:hover {
+  background-color: var(--insider-highlight);
+}
+
+.swagger-ui .btn.execute {
+  background-color: var(--insider-highlight);
+}
+
+.swagger-ui .btn.execute:hover {
+  background-color: #ff6b81;
+}
+
+/* Response section */
+.swagger-ui .responses-table {
+  border: 1px solid var(--insider-border);
+}
+
+.swagger-ui .response-col_status {
+  color: var(--insider-text);
+}
+
+.swagger-ui table thead tr td, 
+.swagger-ui table thead tr th {
+  color: var(--insider-text);
+  border-bottom: 1px solid var(--insider-border);
+}
+
+/* Code blocks */
+.swagger-ui .microlight {
+  background-color: #1e1e30;
+  color: #f8f8f2;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--insider-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--insider-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--insider-highlight);
+}
+
+/* Dark mode adjustments */
+body {
+  background-color: var(--insider-primary);
+  color: var(--insider-text);
+}
+
+.swagger-ui, 
+.swagger-ui .scheme-container {
+  background-color: var(--insider-primary);
+}
+
+.swagger-ui .scheme-container {
+  box-shadow: none;
+  border-bottom: 1px solid var(--insider-border);
+}
+
+/* Authorization dialog */
+.swagger-ui .dialog-ux .modal-ux {
+  background: var(--insider-secondary);
+  border: 1px solid var(--insider-border);
+}
+
+.swagger-ui .dialog-ux .modal-ux-header {
+  background: var(--insider-primary);
+  border-bottom: 1px solid var(--insider-border);
+}
+
+.swagger-ui .dialog-ux .modal-ux-header h3 {
+  color: var(--insider-text);
+}
+
+.swagger-ui .dialog-ux .modal-ux-content {
+  color: var(--insider-text);
+}
+
+/* Form inputs */
+.swagger-ui input[type=text], 
+.swagger-ui textarea {
+  background-color: var(--insider-secondary);
+  color: var(--insider-text);
+  border: 1px solid var(--insider-border);
+}
+
+.swagger-ui select {
+  background-color: var(--insider-secondary);
+  color: var(--insider-text);
+  border: 1px solid var(--insider-border);
+}
+
+/* Branding */
+.swagger-ui .info .title::before {
+  content: "📈 ";
+}
+
+.swagger-ui .info .title::after {
+  content: " API";
+  color: var(--insider-highlight);
+}

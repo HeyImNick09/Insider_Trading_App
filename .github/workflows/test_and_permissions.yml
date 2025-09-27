@@ -1,0 +1,132 @@
+name: Test and Permissions CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Enable debug mode'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  test:
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Python 3.13
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install fastapi pytest httpx pydantic-settings prometheus-client starlette-prometheus starlette-exporter requests pytest-cov
+    
+    - name: Set file permissions
+      shell: pwsh
+      run: |
+        $executableFiles = @(
+          "run_tests.py",
+          "run_standalone_tests.py",
+          "run_isolated_tests.py",
+          "simple_test_runner.py",
+          "test_runner.py",
+          "isolated_test_metrics.py",
+          "app/main.py",
+          "app/services/trades.py",
+          "app/services/health.py",
+          "app/services/metrics.py"
+        )
+        
+        $shellScripts = @(
+          "run_tests.sh",
+          "run_docker_tests.sh",
+          "start.sh",
+          "stop.sh",
+          "reset.sh",
+          "backup.sh",
+          "deploy_prod.sh"
+        )
+        
+        $batchFiles = @(
+          "run_tests.bat",
+          "run_standalone_tests.bat",
+          "auto_test_setup.bat",
+          "start.bat",
+          "stop.bat",
+          "reset.bat",
+          "backup.bat",
+          "deploy_prod.bat"
+        )
+        
+        foreach ($file in $executableFiles) {
+          if (Test-Path $file) {
+            Write-Host "Setting executable permission for: $file"
+            git update-index --chmod=+x $file
+          } else {
+            Write-Host "File not found: $file"
+          }
+        }
+        
+        foreach ($file in $shellScripts) {
+          if (Test-Path $file) {
+            Write-Host "Setting executable permission for: $file"
+            git update-index --chmod=+x $file
+          } else {
+            Write-Host "File not found: $file"
+          }
+        }
+        
+        foreach ($file in $batchFiles) {
+          if (Test-Path $file) {
+            Write-Host "Setting executable permission for: $file"
+            git update-index --chmod=+x $file
+          } else {
+            Write-Host "File not found: $file"
+          }
+        }
+    
+    - name: Set environment variables
+      shell: pwsh
+      run: |
+        echo "PYTHONPATH=$env:GITHUB_WORKSPACE" | Out-File -FilePath $env:GITHUB_ENV -Append
+        echo "TESTING=True" | Out-File -FilePath $env:GITHUB_ENV -Append
+        echo "LOG_LEVEL=DEBUG" | Out-File -FilePath $env:GITHUB_ENV -Append
+    
+    - name: Run tests with coverage
+      shell: pwsh
+      run: |
+        python -m pytest tests/standalone --cov=app --cov-report=xml --cov-report=term
+    
+    - name: Run simple test runner
+      shell: pwsh
+      run: |
+        python simple_test_runner.py --json-output simple_test_results.json
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: |
+          simple_test_results.json
+          coverage.xml
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v4
+      with:
+        file: ./coverage.xml
+        fail_ci_if_error: false
+        verbose: true
+      env:
+        CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

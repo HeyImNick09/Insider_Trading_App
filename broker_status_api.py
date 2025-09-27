@@ -17,9 +17,12 @@ logger = logging.getLogger("broker_status_api")
 
 # Create router
 router = APIRouter(
-    prefix="/api/v1/broker-status",
-    tags=["broker-status"],
-    responses={404: {"description": "Not found"}},
+    prefix="/broker-status",
+    tags=["Broker Status"],
+    responses={
+        404: {"description": "Broker or resource not found"},
+        500: {"description": "Internal server error or broker communication failure"}
+    }
 )
 
 # Models
@@ -63,7 +66,52 @@ def get_broker_manager():
     "/health",
     response_model=AllBrokersStatusResponse,
     summary="Get health status of all brokers",
-    description="Returns the health status of all configured brokers"
+    description="Returns the health status of all configured brokers including their connectivity, trading priority, and market data priority",
+    responses={
+        200: {
+            "description": "Successful retrieval of broker health status",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "brokers": {
+                            "alpaca": {
+                                "status": "healthy",
+                                "last_check": 1631234567.89,
+                                "error": None,
+                                "trading_priority": 0,
+                                "market_data_priority": 1,
+                                "is_default_for_trading": True,
+                                "is_default_for_market_data": False
+                            },
+                            "yfinance": {
+                                "status": "healthy",
+                                "last_check": 1631234567.89,
+                                "error": None,
+                                "trading_priority": None,
+                                "market_data_priority": 0,
+                                "is_default_for_trading": False,
+                                "is_default_for_market_data": True
+                            }
+                        },
+                        "healthy_brokers_count": 2,
+                        "total_brokers_count": 2,
+                        "primary_trading_broker": "alpaca",
+                        "primary_market_data_broker": "yfinance"
+                    }
+                }
+            }
+        },
+        500: {
+            "description": "Error retrieving broker health status",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "detail": "Error getting broker health: Connection timeout"
+                    }
+                }
+            }
+        }
+    }
 )
 async def get_all_brokers_health(
     broker_manager: EnhancedBrokerManager = Depends(get_broker_manager)
